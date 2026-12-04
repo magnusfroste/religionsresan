@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Religionsresan – världsreligioner och livsåskådningar</title>
+  <meta name="description" content="Religionskunskap för åk 7–9: sortera symboler och begrepp, jämför religioner, placera högtider i kalendern, besök gudshus och lär dig riktningarna inom varje tradition.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#2c4a5a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Religionsresan</h1>
+      <p class="lead">Fem världsreligioner och sekulära livsåskådningar – vad tror man, vad gör man, och hur skiljer de sig åt?</p>
+      <div class="stations">
+        <button class="station" data-go="sort" type="button"><span class="emoji" aria-hidden="true">🗂️</span><b>Sortera</b><small>symboler, skrifter och begrepp</small><i id="star-sort"></i></button>
+        <button class="station" data-go="compare" type="button"><span class="emoji" aria-hidden="true">⚖️</span><b>Jämför</b><small>likheter och skillnader</small><i id="star-compare"></i></button>
+        <button class="station" data-go="calendar" type="button"><span class="emoji" aria-hidden="true">📅</span><b>Högtidskalendern</b><small>när på året firas det?</small><i id="star-calendar"></i></button>
+        <button class="station" data-go="visit" type="button"><span class="emoji" aria-hidden="true">🚪</span><b>Besöket</b><small>gå in i ett gudshus</small><i id="star-visit"></i></button>
+        <button class="station" data-go="branches" type="button"><span class="emoji" aria-hidden="true">🧭</span><b>Riktningar</b><small>variation inom traditionerna</small><i id="star-branches"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">📝</span><b>Slutquiz</b><small>allt blandat, med förklaring</small><i id="star-quiz"></i></button>
+      </div>
+      <div class="row"><button class="ghost" data-go="info" type="button">Till läraren</button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+
+    <!-- Station 1: drag a card to the right tradition -->
+    <section class="screen" id="sort" hidden>
+      <h2>Sortera <span class="count" id="sort-count"></span></h2>
+      <p class="task">Dra kortet till rätt tradition – eller tryck på en låda.</p>
+      <div class="deck" id="sort-deck"></div>
+      <div class="bins six" id="sort-bins"></div>
+      <p class="feedback" id="sort-fb" aria-live="assertive"></p>
+      <button class="primary next" id="sort-next" type="button" hidden>Nästa kort</button>
+    </section>
+
+    <!-- Station 2: only A, both, only B -->
+    <section class="screen" id="compare" hidden>
+      <h2>Jämför <span class="count" id="compare-count"></span></h2>
+      <p class="task" id="compare-task"></p>
+      <div class="deck" id="compare-deck"></div>
+      <div class="bins venn" id="compare-bins"></div>
+      <p class="feedback" id="compare-fb" aria-live="assertive"></p>
+      <button class="primary next" id="compare-next" type="button" hidden>Nästa påstående</button>
+    </section>
+
+    <!-- Station 3: a holiday to its month -->
+    <section class="screen" id="calendar" hidden>
+      <h2>Högtidskalendern <span class="count" id="calendar-count"></span></h2>
+      <p class="task">Dra högtiden till en månad då den brukar firas – eller tryck på månaden.</p>
+      <div class="deck" id="calendar-deck"></div>
+      <div class="months" id="calendar-months"></div>
+      <p class="feedback" id="calendar-fb" aria-live="assertive"></p>
+      <button class="primary next" id="calendar-next" type="button" hidden>Nästa högtid</button>
+    </section>
+
+    <!-- Station 4: find things in a place of worship -->
+    <section class="screen" id="visit" hidden>
+      <h2><span id="visit-place">Besöket</span> <span class="count" id="visit-count"></span></h2>
+      <p class="manners" id="visit-manners"></p>
+      <p class="question" id="visit-q"></p>
+      <div class="scene" id="visit-scene"></div>
+      <p class="feedback" id="visit-fb" aria-live="assertive"></p>
+      <button class="primary next" id="visit-next" type="button" hidden>Nästa</button>
+    </section>
+
+    <!-- Station 5: match a branch to what is typical of it -->
+    <section class="screen" id="branches" hidden>
+      <h2>Riktningar <span class="count" id="branches-count"></span></h2>
+      <p class="task">Tryck på en riktning, sedan på det som beskriver den.</p>
+      <div class="match">
+        <div class="names" id="branches-names"></div>
+        <div class="descs" id="branches-descs"></div>
+      </div>
+      <p class="feedback" id="branches-fb" aria-live="assertive"></p>
+      <button class="primary next" id="branches-next" type="button" hidden>Nästa omgång</button>
+    </section>
+
+    <!-- The final quiz: app.js fills it from BANK -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutquiz <span class="count" id="q-count"></span></h2>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="info" hidden>
+      <h2>Till läraren</h2>
+      <div class="card-text">
+        <p><b>Religionsresan</b> tränar religionskunskap i åk 7–9: centrala tankegångar, symboler, skrifter, högtider, gudshus och riktningar i kristendom, judendom, islam, hinduism och buddhism, och sekulära livsåskådningar som humanism och ateism. Tonen är saklig och neutral: appen beskriver vad företrädare för traditionerna tror och gör, inte vad som är sant.</p>
+        <h3>Det centrala innehållet (Lgr22)</h3>
+        <ul class="lgr">
+          <li><b>RE.7-9.1.2</b> Centrala tankegångar inom kristendom, islam, judendom, hinduism och buddhism.</li>
+          <li><b>RE.7-9.1.3</b> Likheter och skillnader i religiösa tolkningar och praktiker mellan och inom olika religioner. Huvudinriktningar inom kristendom och andra religioner.</li>
+          <li><b>RE.7-9.1.4</b> Tolkning av och samtal om religiös och livsåskådningsmässig symbolik och mening i Bibeln och andra religiösa urkunder, samt i ritualer och estetiska uttryck.</li>
+          <li><b>RE.7-9.1.6</b> Orientering om sekulära livsåskådningar och livshållningar, till exempel humanism och ateism.</li>
+        </ul>
+        <h3>I en lektion</h3>
+        <ol>
+          <li>Börja med Sortera som uppvärmning, fem minuter i par.</li>
+          <li>Låt paren spela Jämför och skriva ner en likhet och en skillnad som var ny för dem – samla på tavlan.</li>
+          <li>Kör Besöket inför ett studiebesök, eller slutquizet som utgångsbiljett.</li>
+        </ol>
+        <p>Varje station är en kort omgång med ett resultat. Uppgifterna dras slumpvis, och efter ett fel visas en förklaring. Allt fungerar utan ljud och utan nät när sidan väl är laddad.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
